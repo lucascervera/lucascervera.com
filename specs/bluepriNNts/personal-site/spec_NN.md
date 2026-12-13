@@ -5,7 +5,7 @@ level: 2
 parent_spec:
   name: "iNNfo_V_0-6-0"
   url: "https://raw.githubusercontent.com/cogNNitive/cogNNitive-web/main/iNNfo/specs/iNNfo_V_0-6-0_NN.md"
-blueprint_version: "V_0-1-0"
+blueprint_version: "V_0-2-0"
 title: "Personal Site App"
 relationship_types:
   hierarchy:
@@ -112,6 +112,27 @@ concept:: Perfil
 type:: string
 description:: ISO 8601 date of the last published change. Feeds dateModified and the sitemap lastmod.
 
+## NN Field Definition: seccion_ia
+concept:: Perfil
+type:: string
+description:: Opening paragraph of the AI section on the page. Two or three sentences, no claims beyond the model.
+
+## NN Field Definition: ancla
+concept:: Perfil
+type:: string
+description:: Reference year of the AI section, shown as the origin of the practice.
+
+## NN Field Definition: videos
+concept:: Perfil
+type:: string
+multiple:: true
+description:: Public video evidence: one element per video, written as `<http(s) url> | <short label>`. Rendered as inline links in the AI section.
+
+## NN Field Definition: playlist
+concept:: Perfil
+type:: string
+description:: Interview series on AI adoption, written as `<http(s) url> | <short label>`.
+
 ## NN Field Definition: titulo
 concept:: Contexto
 type:: string
@@ -161,6 +182,11 @@ description:: Label of the quantitative claim, for example hours of teaching.
 concept:: Actividad
 type:: string
 description:: Numeric value of the claim, including its unit.
+
+## NN Field Definition: url
+concept:: Actividad
+type:: string
+description:: Optional public URL the activity links to.
 
 ## NN Field Definition: nombre
 concept:: Galeria
@@ -231,7 +257,7 @@ None. There is no N:M relationship in this domain; forcing one would be ceremony
 ---
 level: 3
 parent_spec:
-  name: "personal-site_V_0-1-0"
+  name: "personal-site_V_0-2-0"
   url: "specs/bluepriNNts/personal-site/spec_NN.md"
 knowledge_version: "V_x-y-z"
 title: "Personal Site"

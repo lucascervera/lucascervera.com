@@ -31,9 +31,20 @@ test("the model declares the five concepts with the expected element counts", ()
 test("every element carries the fields its concept requires", () => {
   const model = parseModel(MODEL);
   const perfil = model.concepts.Perfil[0].fields;
-  for (const key of ["nombre", "titular", "resumen", "email", "linkedin", "foto", "actualizado"]) {
+  for (const key of ["nombre", "titular", "resumen", "email", "linkedin", "foto", "actualizado", "seccion_ia", "ancla", "playlist"]) {
     assert.ok(perfil[key], `Perfil.${key} must be present`);
   }
+  const videos = perfil.videos;
+  assert.ok(Array.isArray(videos), "videos must repeat once per video");
+  assert.equal(videos.length, 4, "the four supplied videos must stay in the model");
+  for (const entry of videos) {
+    const [url, label] = entry.split("|").map((part) => part.trim());
+    assert.match(url, /^https:\/\/www\.(youtube|tiktok)\.com\//, `${url} is not a supported video link`);
+    assert.ok(label, `${url} needs a short label`);
+  }
+  assert.match(perfil.seccion_ia, /sillones con forma de aguacate/);
+  assert.match(perfil.seccion_ia, /ayudar a organizaciones a alcanzar su máximo potencial/);
+  assert.match(perfil.playlist, /list=PLlBqsiZp-obBB8zwhaicNmm-zc_GmaIoT/);
   for (const concept of ["Emprendimiento", "Actividad"]) {
     for (const element of model.concepts[concept]) {
       assert.ok(element.fields.nombre, `${concept}:${element.id} is missing nombre`);
@@ -149,6 +160,31 @@ test("the projects section is labelled Proyectos everywhere", () => {
   }
 });
 
+test("the AI section renders between the hero and the projects", () => {
+  const out = tmp("ia");
+  try {
+    build({ outDir: out });
+    const html = readFileSync(join(out, "index.html"), "utf8");
+    const ia = html.indexOf('<section id="ia">');
+    assert.ok(ia > -1, "the AI section must exist");
+    assert.ok(html.indexOf('id="perfil"') < ia, "the AI section follows the hero");
+    assert.ok(ia < html.indexOf('id="proyectos"'), "the AI section precedes the projects");
+    const section = html.slice(ia, html.indexOf("</section>", ia));
+    assert.match(section, /<h2>Inteligencia Artificial<\/h2>/);
+    assert.match(html, /href="#ia"/);
+    assert.equal([...section.matchAll(/<a href="https:\/\/www\.(youtube|tiktok)\.com/g)].length, 5, "the TikTok, two videos, the 2023 recap and the interview series are linked");
+    assert.doesNotMatch(section, /fact-head|class="source"/, "the AI section carries no stat boxes or badges");
+    assert.match(section, /<a href="https:\/\/www\.tiktok\.com\/@lucascervera\/video\/6994777115954597125"[^>]*>sillones con forma de aguacate<\/a>/);
+    assert.match(section, /<a href="https:\/\/www\.youtube\.com\/watch\?v=VBERzoSLqms"[^>]*>modificar una foto tuya<\/a>/);
+    assert.match(section, /<a href="https:\/\/www\.youtube\.com\/watch\?v=WzOhY9g5Mcw"[^>]*>planificar un viaje<\/a>/);
+    assert.match(section, /sillones con forma de aguacate/);
+    assert.match(section, /ayudar a organizaciones a alcanzar su máximo potencial/);
+    assert.match(html, /class="activity-link"/, "the linked activity shows its link");
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
 test("the page title stays short and the phrase is capitalised", () => {
   const out = tmp("headline");
   try {
@@ -160,8 +196,12 @@ test("the page title stays short and the phrase is capitalised", () => {
     assert.match(title, /Inteligencia Artificial|IA/, "the title must name the field");
     for (const relative of ["index.html", "llms.txt", "llms-full.txt"]) {
       const content = readFileSync(join(out, relative), "utf8");
+      // The AI section speaks idiomatically; the field name stays capitalised.
+      const prose = relative === "index.html"
+        ? content.replace(/<section id="ia">[\s\S]*?<\/section>/, "")
+        : content;
       assert.doesNotMatch(
-        content,
+        prose,
         /inteligencia artificial/,
         `${relative} still has the phrase in lowercase`,
       );
@@ -229,7 +269,7 @@ test("the page exposes Person and WebSite structured data", () => {
     assert.ok(person.sameAs.includes("https://es.linkedin.com/in/lucascervera"));
     assert.ok(person.knowsAbout.some((topic) => /Inteligencia Artificial/.test(topic)));
     assert.equal(person.image, "https://lucascervera.com/assets/lucas.png");
-    assert.equal(data["@graph"][1].dateModified, "2026-11-17");
+    assert.equal(data["@graph"][1].dateModified, "2026-12-13");
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
@@ -263,7 +303,7 @@ test("the sitemap carries the model's last-modified date", () => {
   try {
     build({ outDir: out });
     const xml = readFileSync(join(out, "sitemap.xml"), "utf8");
-    assert.match(xml, /<lastmod>2026-11-17<\/lastmod>/);
+    assert.match(xml, /<lastmod>2026-12-13<\/lastmod>/);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

@@ -52,5 +52,5 @@ cogNNitive ofrece servicios profesionales de adopción de Inteligencia Artificia
 ## Fuente y licencia
 
 Este documento se genera desde el modelo de conocimiento del dominio en https://lucascervera.com/kNNowledge/personal-site_NN.md.
-Última actualización: 2026-11-17.
+Última actualización: 2026-12-13.
 Licencia: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/

@@ -1,9 +1,9 @@
 ---
 level: 3
 parent_spec:
-  name: "personal-site_V_0-1-0"
+  name: "personal-site_V_0-2-0"
   url: "specs/bluepriNNts/personal-site/spec_NN.md"
-knowledge_version: "V_0-1-10"
+knowledge_version: "V_0-2-0"
 title: "Personal Site"
 ---
 
@@ -19,7 +19,14 @@ email:: lucas@lucascervera.com
 linkedin:: https://es.linkedin.com/in/lucascervera
 foto:: assets/lucas.png
 ubicacion:: España
-actualizado:: 2026-11-17
+actualizado:: 2026-12-13
+seccion_ia:: Tras 20 años dedicado a la implantación de sistemas, creación de startups, diseño de negocio e innovación, en 2021 (todavía no existía ChatGPT) empecé a investigar, probar y aplicar la inteligencia artificial. Entonces parecía increíble que se pudieran generar imágenes de sillones con forma de aguacate, modificar una foto tuya o planificar un viaje. En 2023 ya se podían hacer muchas más cosas, y empezaban a aparecer startups de IA y los primeros casos de implantación a nivel empresarial. A día de hoy la inteligencia artificial es capaz de hacer cosas que ni podíamos imaginar hace unos años. Y en el futuro lo será todavía más, especialmente en mi ámbito de especialización: ayudar a organizaciones a alcanzar su máximo potencial utilizando inteligencia artificial.
+ancla:: 2021
+videos:: https://www.tiktok.com/@lucascervera/video/6994777115954597125 | Inteligencia artificial para crear imágenes a partir de un texto
+videos:: https://www.youtube.com/watch?v=VBERzoSLqms | Crea tu foto de prom con Leonardo AI
+videos:: https://www.youtube.com/watch?v=WzOhY9g5Mcw | Qué es la singularidad en inteligencia artificial
+videos:: https://www.youtube.com/watch?v=9XWXp-H08fI | Inteligencia Artificial Resumen 2023
+playlist:: https://www.youtube.com/watch?v=WxqI4vSIsF4&list=PLlBqsiZp-obBB8zwhaicNmm-zc_GmaIoT | Entrevistas a emprendedores y empresas que aplican IA en 2023
 
 # NN Contexto
 
@@ -114,6 +121,7 @@ url:: https://www.youtube.com/watch?v=Gs-u9KTFNYs
 slug:: comunicacion
 nombre:: Comunicación y divulgación
 descripcion:: Divulgación sobre innovación, Inteligencia Artificial e IA aplicada en innteresante e impulsar.ai.
+url:: https://impulsar.ai
 
 ## NN Actividad: Formacion
 slug:: formacion
