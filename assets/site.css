@@ -368,7 +368,7 @@ h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
 
 /* Galleries */
 
-.section-note { margin: -1.25rem 0 1.75rem; color: var(--muted); font-size: 0.95rem; max-width: 62ch; }
+.section-note { margin: 0 0 1.75rem; color: var(--muted); font-size: 0.95rem; max-width: 62ch; }
 .see-all { white-space: nowrap; }
 .embed {
   border: 1px solid var(--line);
