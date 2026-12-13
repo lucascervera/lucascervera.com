@@ -215,34 +215,30 @@ function renderNav(model) {
     .join("\n        ");
 }
 /**
- * Renders one paragraph per sentence, so the long narrative reads as a rhythm instead of a wall.
- * Splits on `. ` only: the copy carries no abbreviations that would break the split.
+ * Inlines the AI links into the narrative. The copy stays plain in the model; each anchor decorates
+ * the exact fragment it names, so rewording drops the link, never the sentence.
  */
 function renderProse(model) {
   const perfil = model.concepts.Perfil[0].fields;
   const videos = parseLinks(perfil.videos);
   const playlist = parseLinks(perfil.playlist)[0];
-  const link = (item, text = esc(item.label)) => `<a href="${esc(item.url)}" rel="noopener">${text}</a>`;
+  const link = (item, text = esc(item.label)) =>
+    `<a href="${esc(item.url)}" rel="noopener" target="_blank">${text}</a>`;
   const byLabel = (pattern) => videos.find((item) => pattern.test(item.label));
 
-  // Each anchor is a stable fragment of the model's copy; requireModel keeps them in place.
   const anchors = {
-    "sillones con forma de aguacate": [videos.find((item) => /tiktok\.com/.test(item.url)) ?? videos[0], "link"],
-    "modificar una foto tuya": [byLabel(/foto de prom|leonardo/i) ?? videos[0], "link"],
-    "planificar un viaje": [byLabel(/viaje/) ?? byLabel(/singularidad/i), "link"],
-    "En 2023 ya se podían hacer muchas más cosas": [byLabel(/resumen|2023/i), "parenthesis"],
-    "startups de IA y los primeros casos de implantación a nivel empresarial": [playlist, "link"],
+    "sillones con forma de aguacate": byLabel(/tiktok/i) ?? videos[0],
+    "modificar una foto tuya": byLabel(/foto de prom|leonardo/i),
+    "planificar un viaje": byLabel(/viaje/) ?? byLabel(/singularidad/i),
+    "En 2023 ya se podían hacer muchas más cosas": byLabel(/resumen|2023/i),
+    "startups de IA y los primeros casos de implantación a nivel empresarial": playlist,
   };
 
   let text = esc(perfil.seccion_ia);
-  for (const [phrase, [item, style]] of Object.entries(anchors)) {
+  for (const [phrase, item] of Object.entries(anchors)) {
     const at = text.indexOf(phrase);
     if (at === -1 || !item) continue;
-    const wrapped =
-      style === "link"
-        ? link(item, phrase)
-        : `${phrase} (${link(item)})`;
-    text = `${text.slice(0, at)}${wrapped}${text.slice(at + phrase.length)}`;
+    text = `${text.slice(0, at)}${link(item, phrase)}${text.slice(at + phrase.length)}`;
   }
 
   return text
@@ -259,6 +255,11 @@ ${renderProse(model)}
 }
 
 function renderGalleries(model) {
+  //The model names the channels that first hosted the collection, so the note keeps that history.
+  const channels = (model.concepts.Emprendimiento ?? [])
+    .filter((el) => safeUrl(el.fields.video_url))
+    .map((el) => `<a class="see-all" href="${esc(safeUrl(el.fields.video_url))}" rel="noopener" target="_blank">${esc(el.fields.nombre)}</a>`)
+    .join(" ");
   return (model.concepts.Galeria ?? [])
     .map((el) => {
       const f = el.fields;
@@ -266,12 +267,12 @@ function renderGalleries(model) {
       const external = safeUrl(f.url_externa);
       const anchor = el.id.toLowerCase();
       const note = f.descripcion ? esc(f.descripcion) : "";
-      const seeAll = external
-        ? ` <a class="see-all" href="${esc(external)}" rel="noopener">Ver todas</a>`
-        : "";
+      const links = [external ? `<a class="see-all" href="${esc(external)}" rel="noopener" target="_blank">Ver todas</a>` : "", el.id === "Videos" ? channels : ""]
+        .filter(Boolean)
+        .join(" ");
       return `    <section id="${esc(anchor)}">
       <h2>${esc(f.nombre)}</h2>
-      <p class="section-note">${note}${seeAll}</p>
+      <p class="section-note">${note}${links ? ` ${links}` : ""}</p>
       <div class="embed"><iframe src="${esc(src)}" title="${esc(f.nombre)}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
     </section>`;
     })

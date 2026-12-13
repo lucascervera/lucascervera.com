@@ -72,6 +72,7 @@ nombre:: Impulsar.ai
 anio:: 2023
 descripcion:: Entrevistas a expertos en Inteligencia Artificial.
 url:: https://impulsar.ai
+video_url:: https://www.youtube.com/channel/UCLfcYm3iuCU1LpQ3CYO9SZQ
 
 ## NN Emprendimiento: Plastilinn
 slug:: plastilinn
@@ -79,6 +80,14 @@ nombre:: Plastilinn
 anio:: 2021
 descripcion:: Modelado de negocios impulsado por Inteligencia Artificial.
 url:: https://plastilinn.com
+
+## NN Emprendimiento: Innteresante
+slug:: innteresante
+nombre:: Innteresante
+anio:: 2021
+descripcion:: Divulgación de innovación e Inteligencia Artificial de forma simple y entretenida.
+url:: http://innteresante.com/
+video_url:: https://www.youtube.com/channel/UCH9IGXMM8bH0SZ3JxN7s5rA
 
 ## NN Emprendimiento: Innteresante
 slug:: innteresante

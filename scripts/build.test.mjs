@@ -23,7 +23,7 @@ test("the model declares the five concepts with the expected element counts", ()
   ]);
   assert.equal(model.concepts.Perfil.length, 1);
   assert.equal(model.concepts.Contexto.length, 4);
-  assert.equal(model.concepts.Emprendimiento.length, 9);
+  assert.equal(model.concepts.Emprendimiento.length, 10);
   assert.equal(model.concepts.Actividad.length, 5);
   assert.equal(model.concepts.Galeria.length, 2);
 });

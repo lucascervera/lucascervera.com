@@ -163,6 +163,11 @@ concept:: Emprendimiento
 type:: string
 description:: Public website of the venture.
 
+## NN Field Definition: video_url
+concept:: Emprendimiento
+type:: string
+description:: Public YouTube channel where the venture published its videos, when it has one.
+
 ## NN Field Definition: nombre
 concept:: Actividad
 type:: string
