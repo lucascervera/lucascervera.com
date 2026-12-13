@@ -190,12 +190,12 @@ test("every section carries its own studio shot, all on the same rig", () => {
   try {
     build({ outDir: out });
     const html = readFileSync(join(out, "index.html"), "utf8");
-    for (const file of ["lucas-robot", "lucas-proyectos", "lucas-actividades", "lucas-divulgacion"]) {
+    for (const file of ["lucas-robot", "lucas-proyectos", "lucas-actividades", "lucas-fotos", "lucas-divulgacion", "lucas-contacto"]) {
       assert.match(html, new RegExp(`src="assets/${file}\\.png"`), `${file} must be on the page`);
       assert.ok(existsSync(join(ROOT, `assets/${file}.png`)), `${file} is missing on disk`);
     }
     assert.match(html, /width="720" height="1080"/, "figures must declare the shared rig size");
-    assert.equal([...html.matchAll(/class="section-figure"/g)].length, 4, "one figure per illustrated section");
+    assert.equal([...html.matchAll(/class="section-figure"/g)].length, 6, "one figure per illustrated section");
     assert.match(html, /alt="Lucas Cervera junto a un robot humanoide"/);
   } finally {
     rmSync(out, { recursive: true, force: true });

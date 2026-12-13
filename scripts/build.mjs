@@ -290,7 +290,9 @@ function renderGalleries(model) {
 ${
   anchor === "videos"
     ? renderFigure(model, "foto_divulgacion", `${model.concepts.Perfil[0].fields.nombre} con una cámara de vídeo`, "section-figure")
-    : ""
+    : anchor === "fotos"
+      ? renderFigure(model, "foto_fotos", `${model.concepts.Perfil[0].fields.nombre} con una cámara de fotos`, "section-figure")
+      : ""
 }
     </section>`;
     })
@@ -425,9 +427,12 @@ ${renderFigure(model, "foto_actividades", `${model.concepts.Perfil[0].fields.nom
 ${renderGalleries(model)}
 
     <section id="contacto">
-      <h2>Contacto</h2>
-      <p><a href="mailto:${esc(perfil.email)}">${esc(perfil.email)}</a></p>
-      ${linkedin ? `<p><a href="${esc(linkedin)}" rel="noopener">LinkedIn</a></p>` : ""}
+      <div class="section-body">
+        <h2>Contacto</h2>
+        <p><a href="mailto:${esc(perfil.email)}">${esc(perfil.email)}</a></p>
+        ${linkedin ? `<p><a href="${esc(linkedin)}" rel="noopener">LinkedIn</a></p>` : ""}
+      </div>
+${renderFigure(model, "foto_contacto", `${model.concepts.Perfil[0].fields.nombre} con un sobre`, "section-figure")}
     </section>
   </main>
 

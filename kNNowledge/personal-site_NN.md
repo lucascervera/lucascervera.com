@@ -21,7 +21,9 @@ foto:: assets/lucas.png
 foto_ia:: assets/lucas-robot.png
 foto_proyectos:: assets/lucas-proyectos.png
 foto_actividades:: assets/lucas-actividades.png
+foto_fotos:: assets/lucas-fotos.png
 foto_divulgacion:: assets/lucas-divulgacion.png
+foto_contacto:: assets/lucas-contacto.png
 ubicacion:: España
 actualizado:: 2026-12-13
 seccion_ia:: Tras 20 años dedicado a la implantación de sistemas, creación de startups, diseño de negocio e innovación, en 2021 (todavía no existía ChatGPT) empecé a investigar, probar y aplicar la inteligencia artificial. Entonces parecía increíble que se pudieran generar imágenes de sillones con forma de aguacate, modificar una foto tuya o planificar un viaje. En 2023 ya se podían hacer muchas más cosas, y empezaban a aparecer startups de IA y los primeros casos de implantación a nivel empresarial. A día de hoy la inteligencia artificial es capaz de hacer cosas que ni podíamos imaginar hace unos años. Y en el futuro lo será todavía más, especialmente en mi ámbito de especialización: ayudar a organizaciones a alcanzar su máximo potencial utilizando inteligencia artificial.

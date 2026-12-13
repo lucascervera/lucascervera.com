@@ -186,7 +186,9 @@ h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
 #ia,
 #proyectos,
 #actividades,
-#videos {
+#videos,
+#fotos,
+#contacto {
   display: grid;
   gap: 2.5rem;
   align-items: start;
@@ -208,7 +210,9 @@ h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
   #ia,
   #proyectos,
   #actividades,
-  #videos {
+  #videos,
+  #fotos,
+  #contacto {
     grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
     gap: 4rem;
   }
@@ -236,7 +240,7 @@ h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
   max-width: 320px;
   aspect-ratio: 1;
   border-radius: var(--radius);
-  background: radial-gradient(120% 90% at 50% 25%, #ffffff 0%, var(--accent-soft) 62%, #e3ddf7 100%);
+  background: transparent;
   overflow: hidden;
   isolation: isolate;
 }

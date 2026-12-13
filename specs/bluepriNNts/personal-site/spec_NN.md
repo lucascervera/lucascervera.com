@@ -122,6 +122,16 @@ concept:: Perfil
 type:: image
 description:: Full-body studio shot for the video section. Transparent PNG, 720x1080 rig.
 
+## NN Field Definition: foto_fotos
+concept:: Perfil
+type:: image
+description:: Full-body studio shot for the photo gallery section. Transparent PNG, 720x1080 rig.
+
+## NN Field Definition: foto_contacto
+concept:: Perfil
+type:: image
+description:: Full-body studio shot for the contact section, holding an oversized envelope. Transparent PNG, 720x1080 rig.
+
 ## NN Field Definition: ubicacion
 concept:: Perfil
 type:: string
