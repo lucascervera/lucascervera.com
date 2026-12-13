@@ -90,12 +90,61 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
 .site-header ul a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
 .site-header ul a:hover { color: var(--ink); }
+/* The current section is marked by the link that points at it. No script needed. */
+#perfil, #ia, #proyectos, #actividades, #videos, #fotos, #contacto { scroll-margin-top: 4.5rem; }
+body:has(#perfil:target) .site-header a[href="#perfil"],
+body:has(#ia:target) .site-header a[href="#ia"],
+body:has(#proyectos:target) .site-header a[href="#proyectos"],
+body:has(#actividades:target) .site-header a[href="#actividades"],
+body:has(#videos:target) .site-header a[href="#videos"],
+body:has(#fotos:target) .site-header a[href="#fotos"],
+body:has(#contacto:target) .site-header a[href="#contacto"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+/* The current section is marked by the link that points at it, without any script. */
+#perfil, #ia, #proyectos, #actividades, #videos, #fotos, #contacto { scroll-margin-top: 4.5rem; }
+body:has(#perfil:target) .site-header a[href="#perfil"],
+body:has(#ia:target) .site-header a[href="#ia"],
+body:has(#proyectos:target) .site-header a[href="#proyectos"],
+body:has(#actividades:target) .site-header a[href="#actividades"],
+body:has(#videos:target) .site-header a[href="#videos"],
+body:has(#fotos:target) .site-header a[href="#fotos"],
+body:has(#contacto:target) .site-header a[href="#contacto"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+body:has(#ia:target) { --tint: #ece7fb; }
+body:has(#proyectos:target) { --tint: #e6efe7; }
+body:has(#actividades:target) { --tint: #f6ecdd; }
+body:has(#videos:target), body:has(#fotos:target) { --tint: #e8ecf2; }
+
+/* One accent per section, switched by the section in view. Every stop is a real section edge. */
+@property --tint { syntax: "<color>"; inherits: true; initial-value: #f7f5f0; }
+body {
+  background: var(--bg);
+  animation: tint 1ms steps(1, end) forwards;
+  animation-timeline: view();
+  animation-range: cover 0% cover 100%;
+}
+@keyframes tint {
+  0% { --tint: #f7f5f0; }
+  100% { --tint: #f7f5f0; }
+}
+body:has(#ia:target) { background: color-mix(in srgb, var(--bg) 88%, var(--tint)); }
 
 /* Layout */
 
 main { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
 
 section { padding: 5rem 0; border-bottom: 1px solid var(--line); }
+.section-body > h2 { margin-bottom: 2.25rem; }
 section:last-of-type { border-bottom: 0; }
 
 h1, h2, h3 { line-height: 1.1; margin: 0; text-wrap: balance; }
@@ -131,6 +180,46 @@ h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
 #ia a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 #ia a:hover { color: var(--accent); text-decoration-thickness: 2px; }
 
+/* AI portrait: the same person, with the story's own prop. */
+/* A section is a statement plus its photograph: text on the left, one full-body shot on the right.
+   Every shot shares the same 720x1080 rig, so the person stands at the same height everywhere. */
+#ia,
+#proyectos,
+#actividades,
+#videos {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+.ia-copy,
+.section-body { min-width: 0; }
+.section-figure {
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 260px);
+}
+.section-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 22px 28px rgb(22 21 15 / 0.10));
+}
+@media (min-width: 860px) {
+  #ia,
+  #proyectos,
+  #actividades,
+  #videos {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    gap: 4rem;
+  }
+  .section-figure {
+    justify-self: end;
+    position: sticky;
+    top: 6rem;
+    width: 300px;
+  }
+}
+
 /* Hero */
 
 .hero {
@@ -141,13 +230,62 @@ h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
   padding-top: 5.5rem;
   padding-bottom: 5.5rem;
 }
-.portrait {
-  width: 100%;
+/* The portrait sits in a lit frame; the glow is the only colour in the hero. */
+.portrait-frame {
+  position: relative;
   max-width: 320px;
   aspect-ratio: 1;
-  object-fit: cover;
-  object-position: 50% 30%;
   border-radius: var(--radius);
+  background: radial-gradient(120% 90% at 50% 25%, #ffffff 0%, var(--accent-soft) 62%, #e3ddf7 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+.portrait-frame::after {
+  content: "";
+  position: absolute;
+  inset: 62% -20% -30%;
+  background: radial-gradient(closest-side, rgb(61 44 158 / 0.18), transparent);
+  z-index: 0;
+}
+.portrait {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.hero-reveal {
+  animation: hero-in 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.hero-reveal:nth-child(2) { animation-delay: 120ms; }
+@keyframes hero-in {
+  to { transform: none; opacity: 1; }
+}
+
+/* Scroll-linked ornament only: a rule that grows as the section arrives. Text never hides. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    section { position: relative; }
+    section::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 1px;
+      background: var(--ink);
+      opacity: 0.22;
+      transform-origin: left;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+@keyframes draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 .headline {
   font-size: clamp(1.1rem, 2.2vw, 1.4rem);

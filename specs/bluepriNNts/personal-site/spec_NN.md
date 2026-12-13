@@ -102,6 +102,26 @@ concept:: Perfil
 type:: image
 description:: Portrait image used in the hero section.
 
+## NN Field Definition: foto_ia
+concept:: Perfil
+type:: image
+description:: Full-body studio shot shown beside the AI narrative. Transparent PNG, 720x1080 rig.
+
+## NN Field Definition: foto_proyectos
+concept:: Perfil
+type:: image
+description:: Full-body studio shot for the projects section. Transparent PNG, 720x1080 rig.
+
+## NN Field Definition: foto_actividades
+concept:: Perfil
+type:: image
+description:: Full-body studio shot for the activities section. Transparent PNG, 720x1080 rig.
+
+## NN Field Definition: foto_divulgacion
+concept:: Perfil
+type:: image
+description:: Full-body studio shot for the video section. Transparent PNG, 720x1080 rig.
+
 ## NN Field Definition: ubicacion
 concept:: Perfil
 type:: string

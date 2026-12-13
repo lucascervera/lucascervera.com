@@ -23,7 +23,7 @@ test("the model declares the five concepts with the expected element counts", ()
   ]);
   assert.equal(model.concepts.Perfil.length, 1);
   assert.equal(model.concepts.Contexto.length, 4);
-  assert.equal(model.concepts.Emprendimiento.length, 10);
+  assert.equal(model.concepts.Emprendimiento.length, 9);
   assert.equal(model.concepts.Actividad.length, 5);
   assert.equal(model.concepts.Galeria.length, 2);
 });
@@ -180,6 +180,23 @@ test("the AI section renders between the hero and the projects", () => {
     assert.match(section, /sillones con forma de aguacate/);
     assert.match(section, /ayudar a organizaciones a alcanzar su máximo potencial/);
     assert.match(html, /class="activity-link"/, "the linked activity shows its link");
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test("every section carries its own studio shot, all on the same rig", () => {
+  const out = tmp("fotos");
+  try {
+    build({ outDir: out });
+    const html = readFileSync(join(out, "index.html"), "utf8");
+    for (const file of ["lucas-robot", "lucas-proyectos", "lucas-actividades", "lucas-divulgacion"]) {
+      assert.match(html, new RegExp(`src="assets/${file}\\.png"`), `${file} must be on the page`);
+      assert.ok(existsSync(join(ROOT, `assets/${file}.png`)), `${file} is missing on disk`);
+    }
+    assert.match(html, /width="720" height="1080"/, "figures must declare the shared rig size");
+    assert.equal([...html.matchAll(/class="section-figure"/g)].length, 4, "one figure per illustrated section");
+    assert.match(html, /alt="Lucas Cervera junto a un robot humanoide"/);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

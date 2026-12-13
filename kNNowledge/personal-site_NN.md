@@ -18,6 +18,10 @@ resumen:: Fundador de 3 startups y 1 fundación en los campos de internet, softw
 email:: lucas@lucascervera.com
 linkedin:: https://es.linkedin.com/in/lucascervera
 foto:: assets/lucas.png
+foto_ia:: assets/lucas-robot.png
+foto_proyectos:: assets/lucas-proyectos.png
+foto_actividades:: assets/lucas-actividades.png
+foto_divulgacion:: assets/lucas-divulgacion.png
 ubicacion:: España
 actualizado:: 2026-12-13
 seccion_ia:: Tras 20 años dedicado a la implantación de sistemas, creación de startups, diseño de negocio e innovación, en 2021 (todavía no existía ChatGPT) empecé a investigar, probar y aplicar la inteligencia artificial. Entonces parecía increíble que se pudieran generar imágenes de sillones con forma de aguacate, modificar una foto tuya o planificar un viaje. En 2023 ya se podían hacer muchas más cosas, y empezaban a aparecer startups de IA y los primeros casos de implantación a nivel empresarial. A día de hoy la inteligencia artificial es capaz de hacer cosas que ni podíamos imaginar hace unos años. Y en el futuro lo será todavía más, especialmente en mi ámbito de especialización: ayudar a organizaciones a alcanzar su máximo potencial utilizando inteligencia artificial.
@@ -88,13 +92,6 @@ anio:: 2021
 descripcion:: Divulgación de innovación e Inteligencia Artificial de forma simple y entretenida.
 url:: http://innteresante.com/
 video_url:: https://www.youtube.com/channel/UCH9IGXMM8bH0SZ3JxN7s5rA
-
-## NN Emprendimiento: Innteresante
-slug:: innteresante
-nombre:: Innteresante
-anio:: 2021
-descripcion:: Divulgación de innovación e Inteligencia Artificial de forma simple y entretenida.
-url:: http://innteresante.com/
 
 ## NN Emprendimiento: nVotes
 slug:: nvotes

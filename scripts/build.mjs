@@ -247,10 +247,21 @@ function renderProse(model) {
     .join("\n      ");
 }
 
+function renderFigure(model, field, alt, className) {
+  const value = model.concepts.Perfil[0].fields[field];
+  if (!field || !value) return "";
+  return `      <figure class="${className}">
+        <img src="assets/${esc(String(value).replace(/^assets\//, ""))}" alt="${esc(alt)}" width="720" height="1080" loading="lazy" />
+      </figure>`;
+}
+
 function renderAiSection(model) {
   return `    <section id="ia">
-      <h2>Inteligencia Artificial</h2>
+      <div class="ia-copy">
+        <h2>Inteligencia Artificial</h2>
 ${renderProse(model)}
+      </div>
+${renderFigure(model, "foto_ia", `${model.concepts.Perfil[0].fields.nombre} junto a un robot humanoide`, "section-figure")}
     </section>`;
 }
 
@@ -271,9 +282,16 @@ function renderGalleries(model) {
         .filter(Boolean)
         .join(" ");
       return `    <section id="${esc(anchor)}">
-      <h2>${esc(f.nombre)}</h2>
-      <p class="section-note">${note}${links ? ` ${links}` : ""}</p>
-      <div class="embed"><iframe src="${esc(src)}" title="${esc(f.nombre)}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+      <div class="section-body">
+        <h2>${esc(f.nombre)}</h2>
+        <p class="section-note">${note}${links ? ` ${links}` : ""}</p>
+        <div class="embed"><iframe src="${esc(src)}" title="${esc(f.nombre)}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+      </div>
+${
+  anchor === "videos"
+    ? renderFigure(model, "foto_divulgacion", `${model.concepts.Perfil[0].fields.nombre} con una cámara de vídeo`, "section-figure")
+    : ""
+}
     </section>`;
     })
     .join("\n\n");
@@ -367,8 +385,14 @@ ${jsonLd}
 
   <main id="contenido">
     <section class="hero" id="perfil">
-      ${foto ? `<img class="portrait" src="${foto}" alt="Retrato de ${esc(perfil.nombre)}" width="320" height="320" />` : ""}
-      <div class="hero-copy">
+      <div class="hero-reveal">${
+        foto
+          ? `<div class="portrait-frame">
+        <img class="portrait" src="${foto}" alt="Retrato de ${esc(perfil.nombre)}" width="320" height="320" />
+      </div>`
+          : ""
+      }</div>
+      <div class="hero-copy hero-reveal">
         <h1>${esc(perfil.nombre)}</h1>
         <p class="headline">${esc(perfil.titular)}</p>
         <p class="summary">${esc(perfil.resumen)}</p>
@@ -379,17 +403,23 @@ ${jsonLd}
     ${renderAiSection(model)}
 
     <section id="proyectos">
-      <h2>Proyectos</h2>
-      <ul class="cards">
+      <div class="section-body">
+        <h2>Proyectos</h2>
+        <ul class="cards">
 ${renderVentures(model)}
-      </ul>
+        </ul>
+      </div>
+${renderFigure(model, "foto_proyectos", `${model.concepts.Perfil[0].fields.nombre} con un portátil bajo el brazo`, "section-figure")}
     </section>
 
     <section id="actividades">
-      <h2>Actividades</h2>
-      <ul class="activities">
+      <div class="section-body">
+        <h2>Actividades</h2>
+        <ul class="activities">
 ${renderActivities(model)}
-      </ul>
+        </ul>
+      </div>
+${renderFigure(model, "foto_actividades", `${model.concepts.Perfil[0].fields.nombre} hablando con un micrófono`, "section-figure")}
     </section>
 
 ${renderGalleries(model)}
