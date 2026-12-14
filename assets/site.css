@@ -91,10 +91,11 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header ul a { color: var(--muted); text-decoration: none; font-size: 0.9rem; }
 .site-header ul a:hover { color: var(--ink); }
 /* The current section is marked by the link that points at it. No script needed. */
-#perfil, #ia, #servicios, #proyectos, #actividades, #videos, #fotos, #contacto { scroll-margin-top: 4.5rem; }
+#perfil, #ia, #servicios, #cognitive, #proyectos, #actividades, #videos, #fotos, #contacto { scroll-margin-top: 4.5rem; }
 body:has(#perfil:target) .site-header a[href="#perfil"],
 body:has(#ia:target) .site-header a[href="#ia"],
 body:has(#servicios:target) .site-header a[href="#servicios"],
+body:has(#cognitive:target) .site-header a[href="#cognitive"],
 body:has(#proyectos:target) .site-header a[href="#proyectos"],
 body:has(#actividades:target) .site-header a[href="#actividades"],
 body:has(#videos:target) .site-header a[href="#videos"],
@@ -107,10 +108,11 @@ body:has(#contacto:target) .site-header a[href="#contacto"] {
   text-underline-offset: 6px;
 }
 /* The current section is marked by the link that points at it, without any script. */
-#perfil, #ia, #servicios, #proyectos, #actividades, #videos, #fotos, #contacto { scroll-margin-top: 4.5rem; }
+#perfil, #ia, #servicios, #cognitive, #proyectos, #actividades, #videos, #fotos, #contacto { scroll-margin-top: 4.5rem; }
 body:has(#perfil:target) .site-header a[href="#perfil"],
 body:has(#ia:target) .site-header a[href="#ia"],
 body:has(#servicios:target) .site-header a[href="#servicios"],
+body:has(#cognitive:target) .site-header a[href="#cognitive"],
 body:has(#proyectos:target) .site-header a[href="#proyectos"],
 body:has(#actividades:target) .site-header a[href="#actividades"],
 body:has(#videos:target) .site-header a[href="#videos"],
@@ -187,6 +189,7 @@ h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
    Every shot shares the same 720x1080 rig, so the person stands at the same height everywhere. */
 #ia,
 #servicios,
+#cognitive,
 #proyectos,
 #actividades,
 #videos,
@@ -212,6 +215,7 @@ h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
 @media (min-width: 860px) {
   #ia,
   #servicios,
+  #cognitive,
   #proyectos,
   #actividades,
   #videos,
@@ -261,6 +265,25 @@ h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
 }
 .services-list--strong li { font-size: clamp(1.02rem, 1.6vw, 1.12rem); }
 .services-list--strong li::before { background: var(--accent); height: 2px; width: 0.75rem; }
+
+
+/* The product screenshot is the section's evidence: one frame, no device mockup. */
+.product-shot {
+  margin: 2.5rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.product-shot a { display: block; }
+.product-shot img { display: block; width: 100%; height: auto; }
+.product-shot figcaption {
+  padding: 0.6rem 0.9rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.product-shot figcaption a { color: var(--muted); }
 
 /* Hero */
 

@@ -204,6 +204,7 @@ function renderNav(model) {
     ["#perfil", "Perfil"],
     ["#ia", "IA"],
     ["#servicios", "Servicios"],
+    ["#cognitive", "cogNNitive"],
     ["#proyectos", "Proyectos"],
     ["#actividades", "Actividades"],
     ...(model.concepts.Galeria ?? []).map((el) => [
@@ -319,6 +320,31 @@ function renderGallery(gallery) {
   return `<ul class="tiles">
 ${cards}
         </ul>`;
+}
+
+function renderCognitive(model) {
+  const perfil = model.concepts.Perfil[0].fields;
+  const url = safeUrl(perfil.cognitive_url);
+  const shot = perfil.cognitive_imagen
+    ? `assets/${esc(String(perfil.cognitive_imagen).replace(/^assets\//, ""))}`
+    : "";
+  if (!perfil.cognitive_texto || !shot) return "";
+  const figure = renderFigure(model, "foto_cognitive", `${perfil.nombre} trabajando en el ordenador`, "section-figure");
+  const caption = url ? `<figcaption><a href="${esc(url)}" rel="noopener" target="_blank">cognnitive.com</a></figcaption>` : "";
+
+  return `    <section id="cognitive">
+      <div class="section-body">
+        <h2>cogNNitive</h2>
+        <p class="services-lead">${esc(perfil.cognitive_texto)}</p>
+        <figure class="product-shot">
+          <a href="${esc(url ?? "#")}" rel="noopener" target="_blank">
+            <img src="${shot}" alt="Portada de cogNNitive" width="1200" height="800" loading="lazy" />
+          </a>
+          ${caption}
+        </figure>
+      </div>
+${figure}
+    </section>`;
 }
 
 function renderServices(model) {
@@ -457,6 +483,8 @@ ${jsonLd}
     ${renderAiSection(model)}
 
     ${renderServices(model)}
+
+    ${renderCognitive(model)}
 
     <section id="proyectos">
       <div class="section-body">

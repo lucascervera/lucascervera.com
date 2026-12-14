@@ -38,6 +38,9 @@ servicio_caso_1:: Ya has pasado por la fase de alucinar con la IA y ahora tu pri
 servicio_caso_2:: Has experimentado creando algún prototipo y compruebas que construir una aplicación y diseñar el flujo de trabajo que aporte valor exige mucho más que escribir un prompt
 servicio_caso_3:: Quieres pasar de pruebas aisladas a una capacidad sistemática que aproveche todas las posibilidades de la IA en tu organización
 servicios_ayuda:: Cómo te puedo ayudar
+cognitive_texto:: cogNNitive es un marco de evolución del conocimiento que convierte la información dispersa en carpetas y archivos en una base de conocimiento estructurada y viva, con trazabilidad radical.
+cognitive_url:: https://cognnitive.com
+cognitive_imagen:: assets/cognitive-home.png
 servicio_ayuda_1:: Diseñar un programa de desarrollo de capacidad de IA en tu organización con una metodología pragmática, empezando por los proyectos de mayor valor y menor riesgo
 servicio_ayuda_2:: Establecer una estrategia para elevar el nivel de madurez y aprovechamiento de la IA en tu organización y construir una ventaja competitiva sostenible
 servicio_ayuda_3:: Formar a tu equipo para que aproveche las herramientas de IA en su día a día, dentro de flujos de trabajo diseñados e integrados
