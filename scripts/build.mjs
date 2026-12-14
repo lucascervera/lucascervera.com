@@ -134,7 +134,8 @@ export function requireModel(model) {
   }
   for (const el of model.concepts.Galeria ?? []) {
     if (!el.fields.nombre) problems.push(`Galeria:${el.id} is missing nombre`);
-    if (!safeUrl(el.fields.url)) problems.push(`Galeria:${el.id} is missing a valid http(s) url`);
+    const items = el.fields.item;
+    if (!items) problems.push(`Galeria:${el.id} is missing item`);
   }
   for (const el of model.concepts.Contexto ?? []) {
     if (!el.fields.titulo) problems.push(`Contexto:${el.id} is missing titulo`);
@@ -153,8 +154,7 @@ function sortedVentures(model) {
   });
 }
 
-function renderJsonLd(model) {
-  const p = model.concepts.Perfil[0].fields;
+function renderJsonLd(model) {  const p = model.concepts.Perfil[0].fields;
   const ventures = sortedVentures(model).filter((el) => safeUrl(el.fields.url));
   const sameAs = [safeUrl(p.linkedin), "https://github.com/lucascervera", "https://cognnitive.com"].filter(
     (value, index, list) => value && list.indexOf(value) === index,
@@ -285,7 +285,7 @@ function renderGalleries(model) {
       <div class="section-body">
         <h2>${esc(f.nombre)}</h2>
         <p class="section-note">${note}${links ? ` ${links}` : ""}</p>
-        <div class="embed"><iframe src="${esc(src)}" title="${esc(f.nombre)}" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+        ${renderGallery(el)}
       </div>
 ${
   anchor === "videos"
@@ -297,6 +297,27 @@ ${
     </section>`;
     })
     .join("\n\n");
+}
+
+/** One card per Drive file: square thumbnail, its name, and the file itself as the link. */
+function renderGallery(gallery) {
+  const items = (Array.isArray(gallery.fields.item) ? gallery.fields.item : gallery.fields.item ? [gallery.fields.item] : [])
+    .map((value) => String(value).split("|").map((part) => part.trim()))
+    .filter(([id]) => /^[A-Za-z0-9_-]{20,}$/.test(id));
+  if (items.length === 0) return "";
+  const cards = items
+    .map(
+      ([id, title]) => `          <li class="tile">
+            <a href="https://drive.google.com/file/d/${esc(id)}/view" rel="noopener" target="_blank">
+              <img src="https://drive.google.com/thumbnail?id=${esc(id)}&amp;sz=w400" alt="${esc(title)}" loading="lazy" width="400" height="400" />
+              <span class="tile-name">${esc(title)}</span>
+            </a>
+          </li>`,
+    )
+    .join("\n");
+  return `<ul class="tiles">
+${cards}
+        </ul>`;
 }
 
 function renderVentures(model) {

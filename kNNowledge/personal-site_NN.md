@@ -162,15 +162,53 @@ metrica_valor:: Más de 100
 # NN Galeria
 
 ## NN Galeria: Videos
-slug:: videos
 nombre:: Videos
 descripcion:: Divulgación de innovación e Inteligencia Artificial en innteresante e impulsar.ai.
-url:: https://drive.google.com/embeddedfolderview?id=1diGCwk93dDO-bQzlUU074Rc8FeACiPiR#grid
 url_externa:: https://drive.google.com/drive/folders/1diGCwk93dDO-bQzlUU074Rc8FeACiPiR
+item:: 1laf0rC4p3Eeg1C2jCiI9Foh1aCRCYDQv | 0.1 Conferencias emprendimiento
+item:: 17s7aLWB8cmMCNcgTToRDAJfTX45G7Cd5 | 0.2 innteresante - descubre la innovación
+item:: 1NT-qU4h_6cuK6nk3IVniIGQmbDCOCITH | 1 Metodología lean startup y diseño de modelos de negocio
+item:: 1V6FS3TXfUAsiXlqgCpFcma5HIcCeqtbM | 2 panelist @ round table In Madrid
+item:: 11DzoRleNp5PlNt5I8g-gDxDRlWDfPeaw | 3 Speaker at talk about entrepreneurship organized by Pensamiento Positivo in Madrid
+item:: 1D3qEL4RZWDjNR-p5r4kBfqT22rakDwNy | 4 Interview about Entrepreneurship at Lanzarote TV - Talk about Entrepreneurship at Lanzarote
+item:: 11z0lz9YFna957w9MFhPw1tA39I5Tglmm | 5 Participant at Talentya Think Tank
+item:: 1B73_r19XrfYyYIcntcHRIoR9_oEjK1x0 | Entrevistamos a Lucas Cervera (Iniciador)
+item:: 1ntHrsI3T7s2KHa4pQcpoq6aaKXZw8TAs | I Foro para emprendedores ONO-Iniciador
+item:: 1WGPYA1l-IKQCpnYG1rKWqbcdyv01uHwc | Instituto Juan de Mariana - Emprender de la teoría a la práctica - Lucas Cervera
+item:: 1lxzPtowpDld6ocfCHfFtGTTPhMziJQK8 | Interview about Entrepreneurship at América TV
+item:: 1u3dJTrTuPq3oeuYX8fa5yxFvbIVzPnZ8 | Interview about Entrepreneurship at Entrevista Emprendedor
+item:: 1e4CN-CLF8bHt0lpPoigrklgZSwi2tbwJ | Interview about Entrepreneurship at Guadalinfo -1
+item:: 1dYT5ntATYOr5FoFjkekbey1zhMnSv6MH | Interview about Entrepreneurship at Guadalinfo -2
+item:: 1pWFnwi6JsgYnXHC09zPIO71quouGRWsM | interview about lean startup at SIMO
+item:: 1s6Lu70ZhWN7wMrNPYniWJwpcEyAyNyek | Interview about metoCube at Baquia TV - 1
+item:: 1305fr1zwIR9mQQDHph0TNUY5r0gr98sf | Interview about metoCube at Baquia TV - 2
+item:: 1pom-OZND6bmf4F15dE5FEOguyRDTukey | Interview about metoCube at Baquia TV -3
+item:: 1fVx2K9dSJ4bzdBH64LHKUwdPzuoB-70_ | Interview about networking with Alfonso Alcántara and Sergio Fernández at Punto Radio
+item:: 1UTBdtYn_MAYS2bwob9hXq_1QFqedzXQ7 | Javier Martin- 'Queremos es llevar Iniciador por todo el mundo'
+item:: 1cWzE4jOULpQX8bWjUqrIA67tf9MSmyH_ | Opening at Iniciador National Entrepreneurship Congress 2011
+item:: 1pGNd9TVm5CSKyTDXNFwtWgeqwlFPEjqd | Organizer at Iniciador National Entrepreneurship Congress
+item:: 1JGEnlLqe_ZZiSXXdgkSKxNSmu5BBHeno | Presentation of the second Iniciador book - Interview at CIBBVA
+item:: 1-679etc-tMAN6WOYzDQLOeZYjwPT3w3c | Speaker at talk about entrepreneurship organized by Universidad Jaume I in Castellón
+item:: 1bqCrBOGect-8XuzSHdKmRoMp4OlfRmtf | Speaker at Villena
+item:: 1S37_C2H63ol-4GhmxnfZqy6EAVHrNJk1 | Talk about enterprise 2.0 in Gijón
+item:: 19auewqUcxXS5RObxLhrL6qAq2IXHzjFa | Talk about Entrepreneurship at Iniciador Granada
+item:: 1I4dF72J387eGrfR_AcT6aOSJOBnSS1U1 | Talk about the Entrepreneurship Body of Knowledge at FICOD
+item:: 1bD0ADoIk4VMTVjjhzSpcLmv1G2O7mXDf | Talk at Iniciador Albacete - talk video
+item:: 1uDubObskTPyMPpt2mHQ5U7F0n5zxdi2i | UE - MOOC en Innovación y emprendimiento. El nuevo paradigma del SXXI.
 
 ## NN Galeria: Fotos
-slug:: fotos
 nombre:: Fotos
 descripcion:: Charlas, talleres y eventos.
-url:: https://drive.google.com/embeddedfolderview?id=1i5gF58MuRhwEacNkJK-iJq9YZfeOvEsu#grid
 url_externa:: https://drive.google.com/drive/folders/1i5gF58MuRhwEacNkJK-iJq9YZfeOvEsu
+item:: 1AAym3om5kOl2md5h6Xq50ouorfOeP7WP | 01 Panelist at round table about entrepreneurship organized by Foro Ayuda a Emprender and Caixa Forum in Madrid
+item:: 14ZpsC17IoLBdYgFaQyDeigNHZ0Yhlte3 | 02 Moderator at round table about entrepreneurship organized by Salón Mi Empresa in Madrid
+item:: 1H-h9fXjbiAp0qOhUgum7Hl0_yxKewLzT | 03 Founder at Iniciador
+item:: 1FWmp8efqZVILmpJp2MAuyydNLZGZeFjI | 04 Speaker at talk about enterprise 2.0 organized by Red SAT in Gijón (2)
+item:: 10u5-thHvapRwPXGf1_KcwlMcumqiaAs7 | 05 Speaker at Foro-e
+item:: 14TlQbOjjTkDbGa6XATRjTBlruo7OKuP_ | lucas cervera background
+item:: 1SlR_9CGpPPY5BVPEfx8g6ZLnXD_O3da2 | Lucas Cervera
+item:: 1LaZ1MMgRQoQj5nhx_TturbTDHB4OT6sB | Mentor at mentorship about entrepreneurship organized by Startup Weekend in Lorca
+item:: 1XFBpYNwCAvSRQo5YHMxRHzMWkgrCCNpT | Organizer at investment forum about entrepreneurship and investment organized by EOI and SIMO in Madrid - 2
+item:: 1ooMv0GgVWFhTTHXGmlnkCZUTawNmX4Ec | salon-mi-empresa-2017
+item:: 1hcrupCxJ-ApGnUh-mJj9memarfNLopOs | Speaker at Salon Mi Empresa Lucas Cervera
+item:: 1ksaYsJMNBoBef8KGrGZOhncmcKuIolZO | Speaker at talk about entrepreneurship organized by FICOD in Madrid (2)

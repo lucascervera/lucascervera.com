@@ -106,7 +106,7 @@ test("an incomplete profile fails the build instead of publishing a broken page"
   assert.throws(() => requireModel(broken), /Perfil\.titular is required/);
 });
 
-test("galleries render as lazy iframes anchored by their element id", () => {
+test("galleries render as Drive tiles anchored by their element id", () => {
   const out = tmp("gallery");
   try {
     build({ outDir: out });
@@ -115,13 +115,15 @@ test("galleries render as lazy iframes anchored by their element id", () => {
     assert.match(html, /<section id="fotos">/);
     assert.match(html, /href="#videos"/, "the nav must link to the videos anchor");
     assert.match(html, /href="#fotos"/, "the nav must link to the photos anchor");
+    assert.doesNotMatch(html, /<iframe/, "no Drive iframe may remain");
 
-    const iframes = [...html.matchAll(/<iframe[^>]*>/g)].map((m) => m[0]);
-    assert.equal(iframes.length, 2, "one iframe per gallery");
-    for (const frame of iframes) {
-      assert.match(frame, /loading="lazy"/, "embeds must not block the first paint");
-      assert.match(frame, /src="https:\/\/drive\.google\.com\/embeddedfolderview\?id=/, "the embed must point at the public Drive folder");
-      assert.match(frame, /title="/, "every iframe needs an accessible title");
+    const tiles = [...html.matchAll(/<li class="tile">[\s\S]*?<\/li>/g)].map((m) => m[0]);
+    assert.equal(tiles.length, 42, "30 videos plus 12 photos");
+    for (const tile of tiles) {
+      assert.match(tile, /href="https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view"/, "each tile links to its file");
+      assert.match(tile, /src="https:\/\/drive\.google\.com\/thumbnail\?id=[A-Za-z0-9_-]+&amp;sz=w400"/, "each tile loads a square thumbnail");
+      assert.match(tile, /loading="lazy"/, "thumbnails must not block the first paint");
+      assert.match(tile, /class="tile-name">[^<]+</, "each tile carries its name");
     }
   } finally {
     rmSync(out, { recursive: true, force: true });
