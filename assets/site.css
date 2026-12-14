@@ -340,8 +340,17 @@ h3 { font-size: 1.05rem; letter-spacing: -0.01em; }
 #ia .figure-cta:hover { background: color-mix(in srgb, var(--accent) 82%, black); }
 
 /* The product screenshot is the section's evidence: one frame, no device mockup. */
+.cognitive-text {
+  font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+  line-height: 1.6;
+  max-width: 62ch;
+  margin: 0 0 2rem;
+}
+.cognitive-text strong { font-weight: 650; }
+/* Small frame, enlarged content: the capture is cropped to its headline so it still reads. */
 .product-shot {
-  margin: 2.5rem 0 0;
+  margin: 0;
+  max-width: 520px;
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;

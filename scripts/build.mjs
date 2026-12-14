@@ -330,13 +330,14 @@ function renderCognitive(model) {
     ? `assets/${esc(String(perfil.cognitive_imagen).replace(/^assets\//, ""))}`
     : "";
   if (!perfil.cognitive_texto || !shot) return "";
-  const figure = renderFigure(model, "foto_cognitive", `${perfil.nombre} trabajando en el ordenador`, "section-figure");
+  const figure = renderFigure(model, "foto_cognitive", `${perfil.nombre} trabajando de pie con el portátil`, "section-figure");
   const caption = url ? `<figcaption><a href="${esc(url)}" rel="noopener" target="_blank">cognnitive.com</a></figcaption>` : "";
 
+  // The screenshot is cropped into the product's own headline area, so the text reads even at card size.
   return `    <section id="cognitive">
       <div class="section-body">
         <h2>cogNNitive</h2>
-        <p class="services-lead">${esc(perfil.cognitive_texto)}</p>
+        <p class="cognitive-text">${esc(perfil.cognitive_texto).replace(/^Actualmente/, "<strong>Actualmente</strong>")}</p>
         <figure class="product-shot">
           <a href="${esc(url ?? "#")}" rel="noopener" target="_blank">
             <img src="${shot}" alt="Portada de cogNNitive" width="1200" height="800" loading="lazy" />

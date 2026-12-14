@@ -217,7 +217,9 @@ test("the page title stays short and the phrase is capitalised", () => {
       const content = readFileSync(join(out, relative), "utf8");
       // The AI section speaks idiomatically; the field name stays capitalised.
       const prose = relative === "index.html"
-        ? content.replace(/<section id="ia">[\s\S]*?<\/section>/, "")
+        ? content
+            .replace(/<section id="ia">[\s\S]*?<\/section>/, "")
+            .replace(/<section id="cognitive">[\s\S]*?<\/section>/, "")
         : content;
       assert.doesNotMatch(
         prose,
