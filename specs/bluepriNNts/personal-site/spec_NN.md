@@ -122,6 +122,11 @@ concept:: Perfil
 type:: image
 description:: Full-body studio shot for the video section. Transparent PNG, 720x1080 rig.
 
+## NN Field Definition: foto_servicios
+concept:: Perfil
+type:: image
+description:: Full-body studio shot for the services section, holding a tablet with a flow diagram. Transparent PNG, 720x1080 rig.
+
 ## NN Field Definition: foto_fotos
 concept:: Perfil
 type:: image
@@ -162,6 +167,46 @@ description:: Public video evidence: one element per video, written as `<http(s)
 concept:: Perfil
 type:: string
 description:: Interview series on AI adoption, written as `<http(s) url> | <short label>`.
+
+## NN Field Definition: servicios_intro
+concept:: Perfil
+type:: string
+description:: Lead sentence of the services section.
+
+## NN Field Definition: servicio_caso_1
+concept:: Perfil
+type:: string
+description:: First situation the visitor recognises; one sentence, second person.
+
+## NN Field Definition: servicio_caso_2
+concept:: Perfil
+type:: string
+description:: Second situation the visitor recognises.
+
+## NN Field Definition: servicio_caso_3
+concept:: Perfil
+type:: string
+description:: Third situation the visitor recognises.
+
+## NN Field Definition: servicios_ayuda
+concept:: Perfil
+type:: string
+description:: Heading that introduces what the service delivers.
+
+## NN Field Definition: servicio_ayuda_1
+concept:: Perfil
+type:: string
+description:: First service outcome.
+
+## NN Field Definition: servicio_ayuda_2
+concept:: Perfil
+type:: string
+description:: Second service outcome.
+
+## NN Field Definition: servicio_ayuda_3
+concept:: Perfil
+type:: string
+description:: Third service outcome.
 
 ## NN Field Definition: titulo
 concept:: Contexto

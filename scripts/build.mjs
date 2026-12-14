@@ -71,7 +71,7 @@ export function parseModel(text) {
       model.concepts[concept].push(element);
       continue;
     }
-    const field = /^([a-z_]+)::\s?(.*)$/.exec(line);
+    const field = /^([a-z_0-9]+)::\s?(.*)$/.exec(line);
     if (field && element) {
       if (field[1] in element.fields) {
         const previous = element.fields[field[1]];
@@ -203,6 +203,7 @@ function renderNav(model) {
   const items = [
     ["#perfil", "Perfil"],
     ["#ia", "IA"],
+    ["#servicios", "Servicios"],
     ["#proyectos", "Proyectos"],
     ["#actividades", "Actividades"],
     ...(model.concepts.Galeria ?? []).map((el) => [
@@ -320,6 +321,36 @@ ${cards}
         </ul>`;
 }
 
+function renderServices(model) {
+  const perfil = model.concepts.Perfil[0].fields;
+  //Repeated fields arrive as arrays; a single occurrence arrives as a string.
+  const asList = (value) => (Array.isArray(value) ? value : value ? [value] : []);
+  const situations = asList(perfil.servicio_caso_1).concat(asList(perfil.servicio_caso_2), asList(perfil.servicio_caso_3));
+  const outcomes = asList(perfil.servicio_ayuda_1).concat(asList(perfil.servicio_ayuda_2), asList(perfil.servicio_ayuda_3));
+  if (situations.length + outcomes.length === 0) return "";
+  const list = (values) => values.map((text) => `          <li>${esc(text)}</li>`).join("\n");
+
+  return `    <section id="servicios">
+      <div class="section-body">
+        <h2>Servicios</h2>
+        <p class="services-lead">${esc(perfil.servicios_intro)}</p>
+        <div class="services-block">
+          <h3>Te pueden interesar mis servicios si…</h3>
+          <ul class="services-list">
+${list(situations)}
+          </ul>
+        </div>
+        <div class="services-block">
+          <h3>${esc(perfil.servicios_ayuda)}</h3>
+          <ul class="services-list services-list--strong">
+${list(outcomes)}
+          </ul>
+        </div>
+      </div>
+${renderFigure(model, "foto_servicios", `${perfil.nombre} mostrando un diagrama de flujo en una tablet`, "section-figure")}
+    </section>`;
+}
+
 function renderVentures(model) {
   return sortedVentures(model)
     .map((el) => {
@@ -424,6 +455,8 @@ ${jsonLd}
     </section>
 
     ${renderAiSection(model)}
+
+    ${renderServices(model)}
 
     <section id="proyectos">
       <div class="section-body">
