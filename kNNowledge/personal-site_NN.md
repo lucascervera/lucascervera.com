@@ -33,7 +33,6 @@ videos:: https://www.youtube.com/watch?v=VBERzoSLqms | Crea tu foto de prom con 
 videos:: https://www.youtube.com/watch?v=WzOhY9g5Mcw | Qué es la singularidad en inteligencia artificial
 videos:: https://www.youtube.com/watch?v=9XWXp-H08fI | Inteligencia Artificial Resumen 2023
 playlist:: https://www.youtube.com/watch?v=WxqI4vSIsF4&list=PLlBqsiZp-obBB8zwhaicNmm-zc_GmaIoT | Entrevistas a emprendedores y empresas que aplican IA en 2023
-servicios_intro:: Te pueden interesar mis servicios si tu organización ya ha superado la fase de curiosidad y quiere que la IA genere impacto real.
 servicio_caso_1:: Ya has pasado por la fase de alucinar con la IA y ahora tu prioridad es aterrizarla para generar impacto real y medible, sin verla como una amenaza sino como una oportunidad que puedes aprovechar
 servicio_caso_2:: Has experimentado creando algún prototipo y compruebas que construir una aplicación y diseñar el flujo de trabajo que aporte valor exige mucho más que escribir un prompt
 servicio_caso_3:: Quieres pasar de pruebas aisladas a una capacidad sistemática que aproveche todas las posibilidades de la IA en tu organización
@@ -41,6 +40,7 @@ servicios_ayuda:: Cómo te puedo ayudar
 cognitive_texto:: cogNNitive es un marco de evolución del conocimiento que convierte la información dispersa en carpetas y archivos en una base de conocimiento estructurada y viva, con trazabilidad radical.
 cognitive_url:: https://cognnitive.com
 cognitive_imagen:: assets/cognitive-home.png
+foto_cognitive:: assets/lucas-cognitive.png
 servicio_ayuda_1:: Diseñar un programa de desarrollo de capacidad de IA en tu organización con una metodología pragmática, empezando por los proyectos de mayor valor y menor riesgo
 servicio_ayuda_2:: Establecer una estrategia para elevar el nivel de madurez y aprovechamiento de la IA en tu organización y construir una ventaja competitiva sostenible
 servicio_ayuda_3:: Formar a tu equipo para que aproveche las herramientas de IA en su día a día, dentro de flujos de trabajo diseñados e integrados

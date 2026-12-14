@@ -254,6 +254,7 @@ function renderFigure(model, field, alt, className) {
   if (!field || !value) return "";
   return `      <figure class="${className}">
         <img src="assets/${esc(String(value).replace(/^assets\//, ""))}" alt="${esc(alt)}" width="720" height="1080" loading="lazy" />
+        <a class="figure-cta" href="#contacto">Contactar</a>
       </figure>`;
 }
 
@@ -349,29 +350,39 @@ ${figure}
 
 function renderServices(model) {
   const perfil = model.concepts.Perfil[0].fields;
-  //Repeated fields arrive as arrays; a single occurrence arrives as a string.
   const asList = (value) => (Array.isArray(value) ? value : value ? [value] : []);
   const situations = asList(perfil.servicio_caso_1).concat(asList(perfil.servicio_caso_2), asList(perfil.servicio_caso_3));
   const outcomes = asList(perfil.servicio_ayuda_1).concat(asList(perfil.servicio_ayuda_2), asList(perfil.servicio_ayuda_3));
   if (situations.length + outcomes.length === 0) return "";
-  const list = (values) => values.map((text) => `          <li>${esc(text)}</li>`).join("\n");
+
+  const cards = situations
+    .map(
+      (text, index) => `          <li class="case-card">
+            <span class="case-index">${String(index + 1).padStart(2, "0")}</span>
+            <p>${esc(text)}</p>
+          </li>`,
+    )
+    .join("\n");
+  const steps = outcomes
+    .map(
+      (text, index) => `          <li class="step">
+            <span class="step-index">${String(index + 1).padStart(2, "0")}</span>
+            <p>${esc(text)}</p>
+          </li>`,
+    )
+    .join("\n");
 
   return `    <section id="servicios">
       <div class="section-body">
         <h2>Servicios</h2>
-        <p class="services-lead">${esc(perfil.servicios_intro)}</p>
-        <div class="services-block">
-          <h3>Te pueden interesar mis servicios si…</h3>
-          <ul class="services-list">
-${list(situations)}
-          </ul>
-        </div>
-        <div class="services-block">
-          <h3>${esc(perfil.servicios_ayuda)}</h3>
-          <ul class="services-list services-list--strong">
-${list(outcomes)}
-          </ul>
-        </div>
+        <h3 class="services-eyebrow">Te pueden interesar mis servicios si…</h3>
+        <ul class="case-grid" role="list">
+${cards}
+        </ul>
+        <h3 class="services-eyebrow">${esc(perfil.servicios_ayuda)}</h3>
+        <ol class="step-list" role="list">
+${steps}
+        </ol>
       </div>
 ${renderFigure(model, "foto_servicios", `${perfil.nombre} mostrando un diagrama de flujo en una tablet`, "section-figure")}
     </section>`;
