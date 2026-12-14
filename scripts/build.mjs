@@ -308,11 +308,12 @@ function renderGallery(gallery) {
     .map((value) => String(value).split("|").map((part) => part.trim()))
     .filter(([id]) => /^[A-Za-z0-9_-]{20,}$/.test(id));
   if (items.length === 0) return "";
+  // Thumbnails are baked into assets/gallery by hand from Drive, so the page never waits on Google.
   const cards = items
     .map(
-      ([id, title]) => `          <li class="tile">
+      ([id, title], index) => `          <li class="tile">
             <a href="https://drive.google.com/file/d/${esc(id)}/view" rel="noopener" target="_blank">
-              <img src="https://drive.google.com/thumbnail?id=${esc(id)}&amp;sz=w400" alt="${esc(title)}" loading="lazy" width="400" height="400" />
+              <img src="assets/gallery/${esc(id)}.jpg" alt="${esc(title)}" loading="${index < 6 ? "eager" : "lazy"}" decoding="async" width="600" height="600" />
               <span class="tile-name">${esc(title)}</span>
             </a>
           </li>`,

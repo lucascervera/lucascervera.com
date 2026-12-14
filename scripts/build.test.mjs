@@ -121,8 +121,11 @@ test("galleries render as Drive tiles anchored by their element id", () => {
     assert.equal(tiles.length, 42, "30 videos plus 12 photos");
     for (const tile of tiles) {
       assert.match(tile, /href="https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view"/, "each tile links to its file");
-      assert.match(tile, /src="https:\/\/drive\.google\.com\/thumbnail\?id=[A-Za-z0-9_-]+&amp;sz=w400"/, "each tile loads a square thumbnail");
-      assert.match(tile, /loading="lazy"/, "thumbnails must not block the first paint");
+      const local = /src="assets\/gallery\/([A-Za-z0-9_-]+)\.jpg"/.exec(tile);
+      assert.ok(local, "each tile loads a local thumbnail");
+      assert.ok(existsSync(join(ROOT, "assets/gallery", `${local[1]}.jpg`)), `missing thumbnail for ${local[1]}`);
+      assert.doesNotMatch(tile, /drive\.google\.com\/thumbnail/, "tiles must not hit Google for the image");
+      assert.match(tile, /loading="(lazy|eager)"/, "every tile declares a loading policy");
       assert.match(tile, /class="tile-name">[^<]+</, "each tile carries its name");
     }
   } finally {
