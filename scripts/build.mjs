@@ -249,12 +249,12 @@ function renderProse(model) {
     .join("\n      ");
 }
 
-function renderFigure(model, field, alt, className) {
+function renderFigure(model, field, alt, className, { cta = true } = {}) {
   const value = model.concepts.Perfil[0].fields[field];
   if (!field || !value) return "";
+  const button = cta ? `\n        <a class="figure-cta" href="#contacto">Contactar</a>` : "";
   return `      <figure class="${className}">
-        <img src="assets/${esc(String(value).replace(/^assets\//, ""))}" alt="${esc(alt)}" width="720" height="1080" loading="lazy" />
-        <a class="figure-cta" href="#contacto">Contactar</a>
+        <img src="assets/${esc(String(value).replace(/^assets\//, ""))}" alt="${esc(alt)}" width="720" height="1080" loading="lazy" />${button}
       </figure>`;
 }
 
@@ -486,7 +486,7 @@ ${ogImageTags}
   <link rel="canonical" href="${DOMAIN}/" />
   <link rel="icon" href="${favicon}" />
   <link rel="stylesheet" href="assets/site.css" />
-  <noscript><style>.tiles.is-collapsed .tile { display: list-item !important; } .gallery-toggle { display: none !important; }</style></noscript>
+  <noscript><style>.tiles.is-collapsed .tile { display: list-item !important; } .gallery-toggle, .copy-email { display: none !important; }</style></noscript>
   <script type="application/ld+json">
 ${jsonLd}
   </script>
@@ -551,10 +551,10 @@ ${renderGalleries(model)}
     <section id="contacto">
       <div class="section-body">
         <h2>Contacto</h2>
-        <p><a href="mailto:${esc(perfil.email)}">${esc(perfil.email)}</a></p>
+        <p class="contact-email"><a href="mailto:${esc(perfil.email)}">${esc(perfil.email)}</a> <button class="copy-email" type="button" data-email="${esc(perfil.email)}">Copiar email</button></p>
         ${linkedin ? `<p><a href="${esc(linkedin)}" rel="noopener">LinkedIn</a></p>` : ""}
       </div>
-${renderFigure(model, "foto_contacto", `${model.concepts.Perfil[0].fields.nombre} con un sobre`, "section-figure")}
+${renderFigure(model, "foto_contacto", `${model.concepts.Perfil[0].fields.nombre} con un sobre`, "section-figure", { cta: false })}
     </section>
   </main>
 
@@ -570,6 +570,45 @@ ${renderFigure(model, "foto_contacto", `${model.concepts.Perfil[0].fields.nombre
         var expanded = !list.classList.toggle("is-collapsed");
         btn.setAttribute("aria-expanded", String(expanded));
         btn.textContent = expanded ? "Ver menos" : "Ver más";
+      });
+    });
+    document.querySelectorAll(".copy-email").forEach(function (btn) {
+      var timer;
+      btn.addEventListener("click", function () {
+        var email = btn.getAttribute("data-email");
+        if (!email) return;
+        var done = function () {
+          btn.textContent = "Copiado";
+          btn.classList.add("is-copied");
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            btn.textContent = "Copiar email";
+            btn.classList.remove("is-copied");
+          }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(done, function () {
+            var ta = document.createElement("textarea");
+            ta.value = email;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            done();
+          });
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = email;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        }
       });
     });
   </script>

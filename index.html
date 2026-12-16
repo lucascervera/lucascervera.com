@@ -17,7 +17,7 @@
   <link rel="canonical" href="https://lucascervera.com/" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' fill='%23fbfaf8' text-anchor='middle'%3ELC%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/site.css" />
-  <noscript><style>.tiles.is-collapsed .tile { display: list-item !important; } .gallery-toggle { display: none !important; }</style></noscript>
+  <noscript><style>.tiles.is-collapsed .tile { display: list-item !important; } .gallery-toggle, .copy-email { display: none !important; }</style></noscript>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -589,12 +589,11 @@
     <section id="contacto">
       <div class="section-body">
         <h2>Contacto</h2>
-        <p><a href="mailto:lucas@lucascervera.com">lucas@lucascervera.com</a></p>
+        <p class="contact-email"><a href="mailto:lucas@lucascervera.com">lucas@lucascervera.com</a> <button class="copy-email" type="button" data-email="lucas@lucascervera.com">Copiar email</button></p>
         <p><a href="https://es.linkedin.com/in/lucascervera" rel="noopener">LinkedIn</a></p>
       </div>
       <figure class="section-figure">
         <img src="assets/lucas-contacto.png" alt="Lucas Cervera con un sobre" width="720" height="1080" loading="lazy" />
-        <a class="figure-cta" href="#contacto">Contactar</a>
       </figure>
     </section>
   </main>
@@ -611,6 +610,45 @@
         var expanded = !list.classList.toggle("is-collapsed");
         btn.setAttribute("aria-expanded", String(expanded));
         btn.textContent = expanded ? "Ver menos" : "Ver más";
+      });
+    });
+    document.querySelectorAll(".copy-email").forEach(function (btn) {
+      var timer;
+      btn.addEventListener("click", function () {
+        var email = btn.getAttribute("data-email");
+        if (!email) return;
+        var done = function () {
+          btn.textContent = "Copiado";
+          btn.classList.add("is-copied");
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            btn.textContent = "Copiar email";
+            btn.classList.remove("is-copied");
+          }, 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(done, function () {
+            var ta = document.createElement("textarea");
+            ta.value = email;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            done();
+          });
+        } else {
+          var ta = document.createElement("textarea");
+          ta.value = email;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          done();
+        }
       });
     });
   </script>

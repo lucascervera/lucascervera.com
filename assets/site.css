@@ -563,6 +563,35 @@ h3 { font-size: 1.05rem; letter-spacing: -0.015em; font-weight: 600; }
 
 #contacto p { margin: 0 0 0.6rem; font-size: clamp(1.05rem, 2vw, 1.25rem); }
 #contacto a { font-weight: 600; }
+.contact-email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+.copy-email {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--subtle);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.copy-email:hover {
+  background: var(--surface);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+.copy-email.is-copied {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
 
 .site-footer {
   max-width: var(--max);
