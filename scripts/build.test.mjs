@@ -23,8 +23,8 @@ test("the model declares the five concepts with the expected element counts", ()
   ]);
   assert.equal(model.concepts.Perfil.length, 1);
   assert.equal(model.concepts.Contexto.length, 4);
-  assert.equal(model.concepts.Emprendimiento.length, 9);
-  assert.equal(model.concepts.Actividad.length, 5);
+  assert.equal(model.concepts.Emprendimiento.length, 10);
+  assert.equal(model.concepts.Actividad.length, 4);
   assert.equal(model.concepts.Galeria.length, 2);
 });
 
@@ -118,7 +118,7 @@ test("galleries render as Drive tiles anchored by their element id", () => {
     assert.doesNotMatch(html, /<iframe/, "no Drive iframe may remain");
 
     const tiles = [...html.matchAll(/<li class="tile">[\s\S]*?<\/li>/g)].map((m) => m[0]);
-    assert.equal(tiles.length, 42, "30 videos plus 12 photos");
+    assert.equal(tiles.length, 41, "30 videos plus 11 photos");
     for (const tile of tiles) {
       assert.match(tile, /href="https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view"/, "each tile links to its file");
       const local = /src="assets\/gallery\/([A-Za-z0-9_-]+)\.jpg"/.exec(tile);
@@ -184,7 +184,6 @@ test("the AI section renders between the hero and the projects", () => {
     assert.match(section, /<a href="https:\/\/www\.youtube\.com\/watch\?v=WzOhY9g5Mcw"[^>]*>planificar un viaje<\/a>/);
     assert.match(section, /sillones con forma de aguacate/);
     assert.match(section, /ayudar a organizaciones a alcanzar su máximo potencial/);
-    assert.match(html, /class="activity-link"/, "the linked activity shows its link");
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

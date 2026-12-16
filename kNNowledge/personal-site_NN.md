@@ -33,11 +33,11 @@ videos:: https://www.youtube.com/watch?v=VBERzoSLqms | Crea tu foto de prom con 
 videos:: https://www.youtube.com/watch?v=WzOhY9g5Mcw | Qué es la singularidad en inteligencia artificial
 videos:: https://www.youtube.com/watch?v=9XWXp-H08fI | Inteligencia Artificial Resumen 2023
 playlist:: https://www.youtube.com/watch?v=WxqI4vSIsF4&list=PLlBqsiZp-obBB8zwhaicNmm-zc_GmaIoT | Entrevistas a emprendedores y empresas que aplican IA en 2023
-servicio_caso_1:: Ya has pasado por la fase de alucinar con la IA y ahora tu prioridad es aterrizarla para generar impacto real y medible, sin verla como una amenaza sino como una oportunidad que puedes aprovechar
-servicio_caso_2:: Has experimentado creando algún prototipo y compruebas que construir una aplicación y diseñar el flujo de trabajo que aporte valor exige mucho más que escribir un prompt
+servicio_caso_1:: Ya has pasado por la fase de alucinar con la IA y ahora tu prioridad es aterrizarla para generar impacto real y medible, viéndola no como una amenaza, sino como una oportunidad
+servicio_caso_2:: Has experimentado creando algún prototipo y compruebas que construir una aplicación y diseñar el flujo de trabajo que aporte valor exige mucho más que escribir prompts
 servicio_caso_3:: Quieres pasar de pruebas aisladas a una capacidad sistemática que aproveche todas las posibilidades de la IA en tu organización
-servicios_ayuda:: Cómo te puedo ayudar
-cognitive_texto:: Actualmente estoy trabajando en una herramienta de inteligencia artificial que convierte la información dispersa en carpetas y archivos en una base de conocimiento estructurada y viva. Se llama cogNNitive, un marco de evolución del conocimiento con trazabilidad radical, donde el conocimiento no se queda en un documento cerrado sino que crece y se corrige con cada fuente.
+servicios_ayuda:: Te puedo ayudar a
+cognitive_texto:: Actualmente estoy desarrollando una herramienta de inteligencia artificial que convierte la información dispersa en carpetas y archivos en una base de conocimiento estructurada y viva.
 cognitive_url:: https://cognnitive.com
 cognitive_imagen:: assets/cognitive-home.png
 foto_cognitive:: assets/lucas-cognitive.png
@@ -105,6 +105,7 @@ anio:: 2021
 descripcion:: Divulgación de innovación e Inteligencia Artificial de forma simple y entretenida.
 url:: http://innteresante.com/
 video_url:: https://www.youtube.com/channel/UCH9IGXMM8bH0SZ3JxN7s5rA
+tiktok_url:: https://www.tiktok.com/@lucascervera
 
 ## NN Emprendimiento: nVotes
 slug:: nvotes
@@ -134,20 +135,13 @@ anio:: 2004
 descripcion:: Software de documentación de procesos vendido a nivel mundial.
 url:: https://www.youtube.com/watch?v=Gs-u9KTFNYs
 
+## NN Emprendimiento: ReutersConsulting
+slug:: reutersconsulting
+nombre:: Reuters Consulting
+anio:: 1999
+descripcion:: Diseño e implantación de sistemas de software.
+
 # NN Actividad
-
-## NN Actividad: Comunicacion
-slug:: comunicacion
-nombre:: Comunicación y divulgación
-descripcion:: Divulgación sobre innovación, Inteligencia Artificial e IA aplicada en innteresante e impulsar.ai.
-url:: https://impulsar.ai
-
-## NN Actividad: Formacion
-slug:: formacion
-nombre:: Formación
-descripcion:: Docencia sobre innovación, tecnología y aplicación de Inteligencia Artificial a negocios.
-metrica_etiqueta:: Horas de clase
-metrica_valor:: 800 horas a 1800 estudiantes
 
 ## NN Actividad: Asesoramiento
 slug:: asesoramiento
@@ -155,6 +149,13 @@ nombre:: Asesoramiento de startups
 descripcion:: Mentoría y acompañamiento a equipos fundadores en etapa temprana.
 metrica_etiqueta:: Horas de mentoría
 metrica_valor:: 2800 horas a 750 emprendedores
+
+## NN Actividad: Formacion
+slug:: formacion
+nombre:: Formación
+descripcion:: Docencia sobre innovación, tecnología y aplicación de Inteligencia Artificial a negocios.
+metrica_etiqueta:: Horas de clase
+metrica_valor:: 800 horas a 1800 estudiantes
 
 ## NN Actividad: Conferencias
 slug:: conferencias
@@ -174,52 +175,51 @@ metrica_valor:: Más de 100
 
 ## NN Galeria: Videos
 nombre:: Videos
-descripcion:: Divulgación de innovación e Inteligencia Artificial en innteresante e impulsar.ai.
+descripcion:: Divulgación de innovación e Inteligencia Artificial en innteresante (TikTok, con 150.000 seguidores, y YouTube, con 20.000 seguidores) e impulsar.ai.
 url_externa:: https://drive.google.com/drive/folders/1diGCwk93dDO-bQzlUU074Rc8FeACiPiR
-item:: 1laf0rC4p3Eeg1C2jCiI9Foh1aCRCYDQv | 0.1 Conferencias emprendimiento
-item:: 17s7aLWB8cmMCNcgTToRDAJfTX45G7Cd5 | 0.2 innteresante - descubre la innovación
-item:: 1NT-qU4h_6cuK6nk3IVniIGQmbDCOCITH | 1 Metodología lean startup y diseño de modelos de negocio
-item:: 1V6FS3TXfUAsiXlqgCpFcma5HIcCeqtbM | 2 panelist @ round table In Madrid
-item:: 11DzoRleNp5PlNt5I8g-gDxDRlWDfPeaw | 3 Speaker at talk about entrepreneurship organized by Pensamiento Positivo in Madrid
-item:: 1D3qEL4RZWDjNR-p5r4kBfqT22rakDwNy | 4 Interview about Entrepreneurship at Lanzarote TV - Talk about Entrepreneurship at Lanzarote
-item:: 11z0lz9YFna957w9MFhPw1tA39I5Tglmm | 5 Participant at Talentya Think Tank
-item:: 1B73_r19XrfYyYIcntcHRIoR9_oEjK1x0 | Entrevistamos a Lucas Cervera (Iniciador)
+item:: 1laf0rC4p3Eeg1C2jCiI9Foh1aCRCYDQv | Conferencias sobre emprendimiento
+item:: 1V6FS3TXfUAsiXlqgCpFcma5HIcCeqtbM | Mesa redonda en CaixaForum Madrid
+item:: 1WGPYA1l-IKQCpnYG1rKWqbcdyv01uHwc | Instituto Juan de Mariana, emprender de la teoría a la práctica
+item:: 1NT-qU4h_6cuK6nk3IVniIGQmbDCOCITH | Metodología Lean Startup y diseño de modelos de negocio
+item:: 11DzoRleNp5PlNt5I8g-gDxDRlWDfPeaw | Ponencia sobre emprendimiento
+item:: 1lxzPtowpDld6ocfCHfFtGTTPhMziJQK8 | Entrevista sobre emprendimiento en América TV
+item:: 1D3qEL4RZWDjNR-p5r4kBfqT22rakDwNy | Entrevista y charla sobre emprendimiento en Lanzarote TV
+item:: 11z0lz9YFna957w9MFhPw1tA39I5Tglmm | Participación en Talentya Think Tank
+item:: 1cWzE4jOULpQX8bWjUqrIA67tf9MSmyH_ | Inauguración del Congreso Nacional de Emprendedores Iniciador 2011
+item:: 1fVx2K9dSJ4bzdBH64LHKUwdPzuoB-70_ | Entrevista sobre networking con Alfonso Alcántara y Sergio Fernández en Punto Radio
+item:: 1B73_r19XrfYyYIcntcHRIoR9_oEjK1x0 | Entrevista a Lucas Cervera (Iniciador)
 item:: 1ntHrsI3T7s2KHa4pQcpoq6aaKXZw8TAs | I Foro para emprendedores ONO-Iniciador
-item:: 1WGPYA1l-IKQCpnYG1rKWqbcdyv01uHwc | Instituto Juan de Mariana - Emprender de la teoría a la práctica - Lucas Cervera
-item:: 1lxzPtowpDld6ocfCHfFtGTTPhMziJQK8 | Interview about Entrepreneurship at América TV
-item:: 1u3dJTrTuPq3oeuYX8fa5yxFvbIVzPnZ8 | Interview about Entrepreneurship at Entrevista Emprendedor
-item:: 1e4CN-CLF8bHt0lpPoigrklgZSwi2tbwJ | Interview about Entrepreneurship at Guadalinfo -1
-item:: 1dYT5ntATYOr5FoFjkekbey1zhMnSv6MH | Interview about Entrepreneurship at Guadalinfo -2
-item:: 1pWFnwi6JsgYnXHC09zPIO71quouGRWsM | interview about lean startup at SIMO
-item:: 1s6Lu70ZhWN7wMrNPYniWJwpcEyAyNyek | Interview about metoCube at Baquia TV - 1
-item:: 1305fr1zwIR9mQQDHph0TNUY5r0gr98sf | Interview about metoCube at Baquia TV - 2
-item:: 1pom-OZND6bmf4F15dE5FEOguyRDTukey | Interview about metoCube at Baquia TV -3
-item:: 1fVx2K9dSJ4bzdBH64LHKUwdPzuoB-70_ | Interview about networking with Alfonso Alcántara and Sergio Fernández at Punto Radio
-item:: 1UTBdtYn_MAYS2bwob9hXq_1QFqedzXQ7 | Javier Martin- 'Queremos es llevar Iniciador por todo el mundo'
-item:: 1cWzE4jOULpQX8bWjUqrIA67tf9MSmyH_ | Opening at Iniciador National Entrepreneurship Congress 2011
-item:: 1pGNd9TVm5CSKyTDXNFwtWgeqwlFPEjqd | Organizer at Iniciador National Entrepreneurship Congress
-item:: 1JGEnlLqe_ZZiSXXdgkSKxNSmu5BBHeno | Presentation of the second Iniciador book - Interview at CIBBVA
-item:: 1-679etc-tMAN6WOYzDQLOeZYjwPT3w3c | Speaker at talk about entrepreneurship organized by Universidad Jaume I in Castellón
-item:: 1bqCrBOGect-8XuzSHdKmRoMp4OlfRmtf | Speaker at Villena
-item:: 1S37_C2H63ol-4GhmxnfZqy6EAVHrNJk1 | Talk about enterprise 2.0 in Gijón
-item:: 19auewqUcxXS5RObxLhrL6qAq2IXHzjFa | Talk about Entrepreneurship at Iniciador Granada
-item:: 1I4dF72J387eGrfR_AcT6aOSJOBnSS1U1 | Talk about the Entrepreneurship Body of Knowledge at FICOD
-item:: 1bD0ADoIk4VMTVjjhzSpcLmv1G2O7mXDf | Talk at Iniciador Albacete - talk video
-item:: 1uDubObskTPyMPpt2mHQ5U7F0n5zxdi2i | UE - MOOC en Innovación y emprendimiento. El nuevo paradigma del SXXI.
+item:: 1uDubObskTPyMPpt2mHQ5U7F0n5zxdi2i | MOOC en innovación y emprendimiento (Universidad Europea)
+item:: 17s7aLWB8cmMCNcgTToRDAJfTX45G7Cd5 | innteresante: descubre la innovación
+item:: 1u3dJTrTuPq3oeuYX8fa5yxFvbIVzPnZ8 | Entrevista sobre emprendimiento en Entrevista Emprendedor
+item:: 1e4CN-CLF8bHt0lpPoigrklgZSwi2tbwJ | Entrevista sobre emprendimiento en Guadalinfo (1)
+item:: 1dYT5ntATYOr5FoFjkekbey1zhMnSv6MH | Entrevista sobre emprendimiento en Guadalinfo (2)
+item:: 1pWFnwi6JsgYnXHC09zPIO71quouGRWsM | Entrevista sobre Lean Startup en SIMO
+item:: 1s6Lu70ZhWN7wMrNPYniWJwpcEyAyNyek | Entrevista sobre metoCube en Baquia TV (1)
+item:: 1305fr1zwIR9mQQDHph0TNUY5r0gr98sf | Entrevista sobre metoCube en Baquia TV (2)
+item:: 1pom-OZND6bmf4F15dE5FEOguyRDTukey | Entrevista sobre metoCube en Baquia TV (3)
+item:: 1UTBdtYn_MAYS2bwob9hXq_1QFqedzXQ7 | Javier Martín: «Queremos llevar Iniciador por todo el mundo»
+item:: 1S37_C2H63ol-4GhmxnfZqy6EAVHrNJk1 | Ponencia sobre Empresa 2.0 en Gijón
+item:: 1pGNd9TVm5CSKyTDXNFwtWgeqwlFPEjqd | Organización del Congreso Nacional de Emprendedores Iniciador
+item:: 1JGEnlLqe_ZZiSXXdgkSKxNSmu5BBHeno | Presentación del segundo libro de Iniciador en CIBBVA
+item:: 1-679etc-tMAN6WOYzDQLOeZYjwPT3w3c | Ponencia sobre emprendimiento en la Universidad Jaume I (Castellón)
+item:: 1bqCrBOGect-8XuzSHdKmRoMp4OlfRmtf | Ponencia en Villena
+item:: 19auewqUcxXS5RObxLhrL6qAq2IXHzjFa | Ponencia sobre emprendimiento en Iniciador Granada
+item:: 1I4dF72J387eGrfR_AcT6aOSJOBnSS1U1 | Ponencia sobre el cuerpo de conocimiento de emprendimiento en FICOD
+item:: 1bD0ADoIk4VMTVjjhzSpcLmv1G2O7mXDf | Ponencia en Iniciador Albacete
 
 ## NN Galeria: Fotos
 nombre:: Fotos
 descripcion:: Charlas, talleres y eventos.
 url_externa:: https://drive.google.com/drive/folders/1i5gF58MuRhwEacNkJK-iJq9YZfeOvEsu
-item:: 1AAym3om5kOl2md5h6Xq50ouorfOeP7WP | 01 Panelist at round table about entrepreneurship organized by Foro Ayuda a Emprender and Caixa Forum in Madrid
-item:: 14ZpsC17IoLBdYgFaQyDeigNHZ0Yhlte3 | 02 Moderator at round table about entrepreneurship organized by Salón Mi Empresa in Madrid
-item:: 1H-h9fXjbiAp0qOhUgum7Hl0_yxKewLzT | 03 Founder at Iniciador
-item:: 1FWmp8efqZVILmpJp2MAuyydNLZGZeFjI | 04 Speaker at talk about enterprise 2.0 organized by Red SAT in Gijón (2)
-item:: 10u5-thHvapRwPXGf1_KcwlMcumqiaAs7 | 05 Speaker at Foro-e
-item:: 14TlQbOjjTkDbGa6XATRjTBlruo7OKuP_ | lucas cervera background
-item:: 1SlR_9CGpPPY5BVPEfx8g6ZLnXD_O3da2 | Lucas Cervera
-item:: 1LaZ1MMgRQoQj5nhx_TturbTDHB4OT6sB | Mentor at mentorship about entrepreneurship organized by Startup Weekend in Lorca
-item:: 1XFBpYNwCAvSRQo5YHMxRHzMWkgrCCNpT | Organizer at investment forum about entrepreneurship and investment organized by EOI and SIMO in Madrid - 2
-item:: 1ooMv0GgVWFhTTHXGmlnkCZUTawNmX4Ec | salon-mi-empresa-2017
-item:: 1hcrupCxJ-ApGnUh-mJj9memarfNLopOs | Speaker at Salon Mi Empresa Lucas Cervera
-item:: 1ksaYsJMNBoBef8KGrGZOhncmcKuIolZO | Speaker at talk about entrepreneurship organized by FICOD in Madrid (2)
+item:: 14TlQbOjjTkDbGa6XATRjTBlruo7OKuP_ | Retrato de Lucas Cervera
+item:: 1hcrupCxJ-ApGnUh-mJj9memarfNLopOs | Ponencia en Salón Mi Empresa
+item:: 1AAym3om5kOl2md5h6Xq50ouorfOeP7WP | Mesa redonda sobre emprendimiento en CaixaForum Madrid
+item:: 14ZpsC17IoLBdYgFaQyDeigNHZ0Yhlte3 | Moderador de mesa redonda sobre emprendimiento en el Palacio de Congresos de Madrid
+item:: 1H-h9fXjbiAp0qOhUgum7Hl0_yxKewLzT | Fundador de Iniciador
+item:: 1FWmp8efqZVILmpJp2MAuyydNLZGZeFjI | Ponencia sobre Empresa 2.0 en Red SAT (Gijón)
+item:: 10u5-thHvapRwPXGf1_KcwlMcumqiaAs7 | Ponencia en Foro-e
+item:: 1ooMv0GgVWFhTTHXGmlnkCZUTawNmX4Ec | Salón Mi Empresa 2017
+item:: 1LaZ1MMgRQoQj5nhx_TturbTDHB4OT6sB | Mentoría en Startup Weekend Lorca
+item:: 1XFBpYNwCAvSRQo5YHMxRHzMWkgrCCNpT | Organización del foro de inversión EOI y SIMO en Madrid
+item:: 1ksaYsJMNBoBef8KGrGZOhncmcKuIolZO | Ponencia sobre emprendimiento en FICOD (Madrid)

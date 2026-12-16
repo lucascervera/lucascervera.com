@@ -268,26 +268,43 @@ ${renderFigure(model, "foto_ia", `${model.concepts.Perfil[0].fields.nombre} junt
     </section>`;
 }
 
+function renderVideoNote(model, text) {
+  const ventures = model.concepts.Emprendimiento ?? [];
+  const innteresante = ventures.find((el) => el.id === "Innteresante")?.fields ?? {};
+  const impulsar = ventures.find((el) => el.id === "ImpulsarAI")?.fields ?? {};
+  const link = (url, label) =>
+    `<a href="${esc(url)}" rel="noopener" target="_blank">${label}</a>`;
+  const anchors = [
+    ["TikTok", safeUrl(innteresante.tiktok_url)],
+    ["YouTube", safeUrl(innteresante.video_url)],
+    ["impulsar.ai", safeUrl(impulsar.video_url) ?? safeUrl(impulsar.url)],
+  ];
+  let html = esc(text);
+  for (const [phrase, url] of anchors) {
+    if (!url) continue;
+    const at = html.indexOf(phrase);
+    if (at === -1) continue;
+    html = `${html.slice(0, at)}${link(url, phrase)}${html.slice(at + phrase.length)}`;
+  }
+  return html;
+}
+
 function renderGalleries(model) {
-  //The model names the channels that first hosted the collection, so the note keeps that history.
-  const channels = (model.concepts.Emprendimiento ?? [])
-    .filter((el) => safeUrl(el.fields.video_url))
-    .map((el) => `<a class="see-all" href="${esc(safeUrl(el.fields.video_url))}" rel="noopener" target="_blank">${esc(el.fields.nombre)}</a>`)
-    .join(" ");
   return (model.concepts.Galeria ?? [])
     .map((el) => {
       const f = el.fields;
-      const src = safeUrl(f.url);
       const external = safeUrl(f.url_externa);
       const anchor = el.id.toLowerCase();
-      const note = f.descripcion ? esc(f.descripcion) : "";
-      const links = [external ? `<a class="see-all" href="${esc(external)}" rel="noopener" target="_blank">Ver todas</a>` : "", el.id === "Videos" ? channels : ""]
-        .filter(Boolean)
-        .join(" ");
+      const note = f.descripcion
+        ? el.id === "Videos"
+          ? renderVideoNote(model, f.descripcion)
+          : esc(f.descripcion)
+        : "";
+      const seeAll = external ? `<a class="see-all" href="${esc(external)}" rel="noopener" target="_blank">Ver todas</a>` : "";
       return `    <section id="${esc(anchor)}">
       <div class="section-body">
         <h2>${esc(f.nombre)}</h2>
-        <p class="section-note">${note}${links ? ` ${links}` : ""}</p>
+        <p class="section-note">${note}${seeAll ? ` ${seeAll}` : ""}</p>
         ${renderGallery(el)}
       </div>
 ${
@@ -302,26 +319,35 @@ ${
     .join("\n\n");
 }
 
-/** One card per Drive file: square thumbnail, its name, and the file itself as the link. */
+/** One card per Drive file: thumbnail, its name, and the file itself as the link. */
 function renderGallery(gallery) {
   const items = (Array.isArray(gallery.fields.item) ? gallery.fields.item : gallery.fields.item ? [gallery.fields.item] : [])
     .map((value) => String(value).split("|").map((part) => part.trim()))
     .filter(([id]) => /^[A-Za-z0-9_-]{20,}$/.test(id));
   if (items.length === 0) return "";
+  const isVideos = gallery.id === "Videos";
+  const initialCount = isVideos ? 6 : 8;
+  const imgWidth = isVideos ? 640 : 600;
+  const imgHeight = isVideos ? 360 : 600;
+  const collapsible = items.length > initialCount;
+  const listId = `${gallery.id.toLowerCase()}-tiles`;
   // Thumbnails are baked into assets/gallery by hand from Drive, so the page never waits on Google.
   const cards = items
     .map(
       ([id, title], index) => `          <li class="tile">
             <a href="https://drive.google.com/file/d/${esc(id)}/view" rel="noopener" target="_blank">
-              <img src="assets/gallery/${esc(id)}.jpg" alt="${esc(title)}" loading="${index < 6 ? "eager" : "lazy"}" decoding="async" width="600" height="600" />
+              <img src="assets/gallery/${esc(id)}.jpg" alt="${esc(title)}" loading="${index < initialCount ? "eager" : "lazy"}" decoding="async" width="${imgWidth}" height="${imgHeight}" />
               <span class="tile-name">${esc(title)}</span>
             </a>
           </li>`,
     )
     .join("\n");
-  return `<ul class="tiles">
+  const toggle = collapsible
+    ? `\n        <button class="gallery-toggle" type="button" aria-controls="${esc(listId)}" aria-expanded="false">Ver más</button>`
+    : "";
+  return `<ul class="tiles${collapsible ? " is-collapsed" : ""}" id="${esc(listId)}">
 ${cards}
-        </ul>`;
+        </ul>${toggle}`;
 }
 
 function renderCognitive(model) {
@@ -338,7 +364,7 @@ function renderCognitive(model) {
   return `    <section id="cognitive">
       <div class="section-body">
         <h2>cogNNitive</h2>
-        <p class="cognitive-text">${esc(perfil.cognitive_texto).replace(/^Actualmente/, "<strong>Actualmente</strong>")}</p>
+        <p class="cognitive-text">${esc(perfil.cognitive_texto)}${url ? ` <a class="see-all" href="${esc(url)}" rel="noopener" target="_blank">cognnitive.com →</a>` : ""}</p>
         <figure class="product-shot">
           <a href="${esc(url ?? "#")}" rel="noopener" target="_blank">
             <img src="${shot}" alt="Portada de cogNNitive" width="1200" height="800" loading="lazy" />
@@ -460,6 +486,7 @@ ${ogImageTags}
   <link rel="canonical" href="${DOMAIN}/" />
   <link rel="icon" href="${favicon}" />
   <link rel="stylesheet" href="assets/site.css" />
+  <noscript><style>.tiles.is-collapsed .tile { display: list-item !important; } .gallery-toggle { display: none !important; }</style></noscript>
   <script type="application/ld+json">
 ${jsonLd}
   </script>
@@ -535,6 +562,17 @@ ${renderFigure(model, "foto_contacto", `${model.concepts.Perfil[0].fields.nombre
     <p>Contenido publicado por ${esc(perfil.nombre)} bajo <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">Licencia CC BY 4.0</a>.</p>
     <p class="generated">Sitio generado desde el modelo de conocimiento del dominio. No editar a mano.</p>
   </footer>
+  <script>
+    document.querySelectorAll(".gallery-toggle").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var list = document.getElementById(btn.getAttribute("aria-controls"));
+        if (!list) return;
+        var expanded = !list.classList.toggle("is-collapsed");
+        btn.setAttribute("aria-expanded", String(expanded));
+        btn.textContent = expanded ? "Ver menos" : "Ver más";
+      });
+    });
+  </script>
 </body>
 </html>
 `;

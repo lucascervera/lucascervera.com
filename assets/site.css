@@ -484,18 +484,22 @@ h3 { font-size: 1.05rem; letter-spacing: -0.015em; font-weight: 600; }
 
 .section-note { margin: 0 0 1.75rem; color: var(--muted); font-size: 0.95rem; max-width: 62ch; }
 .see-all { white-space: nowrap; }
-/* Every item is a square tile: one thumbnail size, one name line, one link to the file. */
+/* Videos use 16:9 widescreen tiles (3 columns = 2 rows of 6); photos stay 1:1 (4 columns = 2 rows of 8). */
 .tiles {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
+}
+#videos .tiles.is-collapsed .tile:nth-child(n + 7),
+#fotos .tiles.is-collapsed .tile:nth-child(n + 9) {
+  display: none;
 }
 .tile a {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.45rem;
   color: var(--ink);
   text-decoration: none;
 }
@@ -510,6 +514,9 @@ h3 { font-size: 1.05rem; letter-spacing: -0.015em; font-weight: 600; }
   background: var(--subtle);
   transition: border-color 150ms ease, box-shadow 150ms ease;
   animation: tile-in 420ms ease-out backwards;
+}
+#videos .tile img {
+  aspect-ratio: 16 / 9;
 }
 @keyframes tile-in {
   from { opacity: 0; }
@@ -529,8 +536,27 @@ h3 { font-size: 1.05rem; letter-spacing: -0.015em; font-weight: 600; }
   overflow: hidden;
 }
 .tile a:hover .tile-name { color: var(--ink); }
-@media (min-width: 860px) {
-  .tiles { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
+.gallery-toggle {
+  margin-top: 1.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.gallery-toggle:hover {
+  color: var(--primary-hover);
+  text-decoration-thickness: 2px;
+}
+@media (min-width: 640px) {
+  #videos .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #fotos .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 /* Contact */
